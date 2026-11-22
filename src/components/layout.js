@@ -12,8 +12,8 @@ import { useStaticQuery, graphql } from "gatsby"
 import Header from "./header"
 import "./layout.css"
 
-const Layout = ({ tictactoeRef, children }) => {
-  useStaticQuery(graphql`
+const Layout = ({ tictactoeRef, afterMain, children }) => {
+    useStaticQuery(graphql`
     query SiteTitleQuery {
       site {
         siteMetadata {
@@ -46,6 +46,7 @@ const Layout = ({ tictactoeRef, children }) => {
         >
           {children}
         </main>
+        {afterMain}
         <footer
           style={{
             marginTop: `2rem`,
@@ -63,6 +64,7 @@ const Layout = ({ tictactoeRef, children }) => {
 }
 
 Layout.propTypes = {
+  afterMain: PropTypes.node,
   children: PropTypes.node.isRequired,
 }
 
