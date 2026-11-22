@@ -1,10 +1,10 @@
 module.exports = {
   siteMetadata: {
     title: `David Schwartz | Web Developer`,
-    description: `Front end Engineer / CSS Enthusiast`,
+    description: `Full stack expert / CSS Enthusiast`,
     author: `David`,
   },
-  flags: { PRESERVE_WEBPACK_CACHE: true },
+  // flags: { PRESERVE_WEBPACK_CACHE: true },
   plugins: [
     `gatsby-plugin-react-helmet`,
     `gatsby-plugin-image`,
@@ -31,7 +31,7 @@ module.exports = {
         icon: `src/images/logo_size.jpg`, // This path is relative to the root of the site.
       },
     },
-    `gatsby-plugin-gatsby-cloud`,
+    // `gatsby-plugin-gatsby-cloud`,
 
     // this (optional) plugin enables Progressive Web App + Offline functionality
     // To learn more, visit: https://gatsby.dev/offline
