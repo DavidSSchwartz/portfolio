@@ -47,17 +47,19 @@ const Layout = ({ tictactoeRef, afterMain, children }) => {
           {children}
         </main>
         {afterMain}
-        <footer
-          style={{
-            marginTop: `2rem`,
-          }}
-        >
-          © {new Date().getFullYear()}, Built with
-          {` `}
-          <a href="https://www.gatsbyjs.com">Gatsby</a>
-          {` and `}
-          <a href="https://sass-lang.com/">Sass</a>
-        </footer>
+        {!afterMain && (
+          <footer
+            style={{
+              marginTop: `2rem`,
+            }}
+          >
+            © {new Date().getFullYear()}, Built with
+            {` `}
+            <a href="https://www.gatsbyjs.com">Gatsby</a>
+            {` and `}
+            <a href="https://sass-lang.com/">Sass</a>
+          </footer>
+        )}
       </div>
     </>
   )

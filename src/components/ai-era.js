@@ -14,8 +14,16 @@ const SITES = [
     imageHeight: 2062,
     accent: "#f7bf2e",
     summary: "A tutor directory for English-speaking families in Israel.",
-    detail:
-      "Parents search by subject and region, compare rates and experience, and contact tutors directly. Tutors manage their own profiles, and every listing is reviewed before it goes live.",
+    // Rounded down with a "+" so they stay true as the numbers grow.
+    // Monthly visitors: the Visitors number from Vercel Analytics (last 30 days),
+    // rounded down. The tile stays hidden while the value is null.
+    stats: [
+      { value: 1000, label: "Monthly visitors" },
+      { value: 120, label: "Parent contacts" },
+      { value: 75, label: "Tutors signed up" },
+      { value: 60, label: "Live tutor profiles" },
+    ],
+    statsNote: "Since launch in July 2026",
     stack: ["Next.js", "Supabase", "Tailwind CSS", "Resend", "Vercel"],
   },
   {
@@ -26,8 +34,14 @@ const SITES = [
     imageHeight: 2100,
     accent: "#9cc9a3",
     summary: "Ideas and tools for leaving something of yourself behind.",
-    detail:
-      "67 legacy project ideas, and 52 of them can be made right on the site: letters, voice and video recordings, a family tree, an obituary builder and printable keepsakes.",
+    quotes: [
+      "I love it! Please thank him for this amazing resource!",
+      "This is truly outstanding!",
+      "What a fantastic resource!!",
+      "That is a fabulous website!",
+      "WOW! Outstanding.",
+    ],
+    quotesBy: "Practicing end-of-life doulas",
     stack: ["Next.js", "Tailwind CSS", "Google Apps Script", "Vercel"],
   },
   {
@@ -35,17 +49,177 @@ const SITES = [
     url: "https://www.kindredseekers.com",
     host: "kindredseekers.com",
     image: "/ai-era/kindredseekers.jpg",
-    imageHeight: 675,
+    imageHeight: 2100,
     accent: "#7fd1a8",
     summary: "A community for people on a spiritual path.",
-    detail:
-      "Members share books, talks, articles, quotes and events, and ask each other about teachers and practices. Events have a calendar view with filters, and every post has threaded discussion.",
+    quotes: [
+      "This all looks perfect, thank you so much again for including us on your website! It looks like a fantastic resource. All the best to you!",
+      "Thank you for putting this resource together 🙏",
+      "I respect your impulse to create community around spiritual practice. I wish your project success.",
+    ],
+    quotesBy: "People and organizations listed on the site",
     stack: ["Next.js", "Supabase", "Tailwind CSS", "Vercel"],
+  },
+  {
+    name: "Consciousness Coaching",
+    url: "https://www.meditationguidance.com",
+    host: "meditationguidance.com",
+    image: "/ai-era/meditationguidance.jpg",
+    imageHeight: 2856,
+    accent: "#f2d474",
+    summary: "A guide for exploring and deepening your meditation practice.",
+    offer: {
+      items: ["One-on-one, in person or online", "Small groups", "At your workplace", "Therapy"],
+      note: "Beginners and experienced meditators are both welcome",
+      cta: "Start with a conversation",
+      ctaUrl: "https://wa.me/972587853590?text=Hi%20Dovid%2C%20I%27d%20like%20to%20set%20up%20a%20first%20conversation.",
+    },
+    stack: ["HTML", "CSS", "JavaScript", "Vercel"],
+  },
+  {
+    name: "LastMileDev",
+    url: "https://www.lastmiledevai.com",
+    host: "lastmiledevai.com",
+    image: "/ai-era/lastmiledevai.jpg",
+    imageHeight: 2100,
+    accent: "#7f9cff",
+    summary: "Getting no-code and AI projects unstuck for founders, creators and small businesses.",
+    offer: {
+      items: ["Fix bugs and errors", "Set up integrations", "Troubleshoot and optimize", "Get to launch"],
+      note: "The first call is free",
+      cta: "Message me on WhatsApp",
+      ctaUrl: "https://wa.me/qr/P5WGIMHOYRVGF1",
+    },
+    stack: ["HTML", "CSS", "JavaScript", "Vercel"],
   },
 ]
 
+const ROLES = [
+  {
+    years: "2026",
+    title: "Senior Full Stack Developer and Researcher",
+    org: "Atier",
+    line: "Built AI-powered semantic search and the Elasticsearch pipeline behind a digital Torah library.",
+    more: [
+      "Developed the library across the full stack with React, Node.js, MongoDB and Elasticsearch.",
+      "Built the semantic search to surface relevant texts and sources beyond keyword matches.",
+      "Optimized AI language models for transcription and translation of complex texts, improving output accuracy.",
+      "Delivered React UI improvements based on user needs, improving navigation, search and reading.",
+    ],
+    stack: ["React", "Node.js", "MongoDB", "Elasticsearch"],
+  },
+  {
+    years: "2024-2025",
+    title: "Senior Full Stack Developer",
+    org: "Nodeside",
+    line: "Architected video processing infrastructure, cutting processing time by 75% and improving reliability by 90%.",
+    more: [
+      "Built an analytics platform: an enhanced Elasticsearch implementation, admin interfaces and automated tooling that replaced manual processes and cut analyst investigation time.",
+      "Built and maintained enterprise-grade facial recognition software.",
+    ],
+    stack: ["JavaScript", "Node.js", "AWS", "Elasticsearch"],
+  },
+  {
+    years: "2024",
+    title: "Generative AI Associate",
+    org: "Innodata",
+    line: "Evaluated LLM responses and wrote the reports used to refine AI language models.",
+    more: [
+      "Analyzed linguistic data to find patterns in how LLMs communicate, contributing to more responsible AI language models.",
+      "Kept inter-rater reliability high, so the evaluation data stayed consistent for AI development.",
+    ],
+  },
+  {
+    years: "2023-2024",
+    title: "Project and Systems Manager",
+    org: "Doctorpedia",
+    line: "Co-led a team of 70+ writers and editors and led the templating of 4,000+ videos for a major client.",
+    more: [
+      "Oversaw onboarding, training, check-ins and progress tracking for 50+ direct reports.",
+      "Moved up from content writer to manager, stepping into new roles as they were needed.",
+    ],
+  },
+  {
+    years: "2022",
+    title: "Full Stack Developer",
+    org: "CauseMatch",
+    line: "Replaced duplicated components with shared, reusable ones, shrinking the codebase and unifying the UI.",
+    more: [
+      "Found and fixed styling errors that had gone unnoticed for years.",
+      "Pushed for more faithful implementation of UI designs, aligning the product with the design.",
+      "Proposed changes to PR reviews, feature branching and professional development that improved how the team worked.",
+    ],
+    stack: ["React", "Redux", "Material UI", "Node.js", "SQL", "Lit"],
+  },
+  {
+    years: "2019-2021",
+    title: "Frontend Developer",
+    org: "GrocerKey",
+    line: "Single-handedly migrated the company's codebase from JavaScript to TypeScript.",
+    more: [
+      "Designed and built features with the product team, like offering alternatives when a product is out of stock.",
+      "Built pixel-perfect, responsive, cross-platform components from UI/UX designs.",
+      "Became proficient in Aurelia, a rarely used framework similar to Vue, with no prior experience.",
+    ],
+    stack: ["TypeScript", "Aurelia", "SCSS", "LESS", "Webpack"],
+  },
+  {
+    years: "2018-2019",
+    title: "Full Stack Developer, ZoneAlarm team",
+    org: "Check Point",
+    line: "Built landing pages and web pages from scratch to production under tight deadlines.",
+    more: [
+      "Reviewed and edited existing website code, including third-party sources.",
+      "Worked closely with the web designer to deliver pixel-perfect UI.",
+    ],
+  },
+  {
+    years: "2017-2018",
+    title: "Full Stack Developer",
+    org: "Nodeside",
+    line: "Built a web app on the Dropbox API for uploading, searching and sorting audio files.",
+    stack: ["React", "Redux", "Node.js", "Express", "MongoDB"],
+  },
+]
+
+const EDUCATION = [
+  { degree: "Master of Social Work", honor: "Honors", school: "Wurzweiler School of Social Work", years: "2013-2016" },
+  { degree: "BA in Psychology", honor: "Cum Laude", school: "Lander College for Men", years: "2009-2012" },
+]
+
+const SKILLS = [
+  {
+    group: "Frontend",
+    hue: 330,
+    items: ["JavaScript", "TypeScript", "React", "Redux", "Next.js", "Gatsby", "HTML", "CSS", "Sass", "Tailwind CSS"],
+  },
+  {
+    group: "Backend and data",
+    hue: 45,
+    items: ["Node.js", "Express", "MongoDB", "SQL", "Supabase", "Elasticsearch"],
+  },
+  {
+    group: "Cloud",
+    hue: 160,
+    items: ["AWS", "Vercel", "Netlify", "Git"],
+  },
+  {
+    group: "AI",
+    hue: 265,
+    items: ["Claude Code", "Semantic search", "LLM evaluation"],
+  },
+]
+
+const CONTACT = {
+  photo: "/ai-era/david.jpg",
+  email: "schwartzdavid2@gmail.com",
+  whatsapp: "https://wa.me/972587853590",
+  linkedin: "https://www.linkedin.com/in/schwartzdavids",
+  github: "https://github.com/DavidSSchwartz",
+}
+
 const CURTAINS = [
-  { word: "was", cloth: "#b0122d", ink: "gold", gather: 0.1 },
+  { word: "I", cloth: "#b0122d", ink: "gold", gather: 0.1 },
   { word: "built", cloth: "#5d1fb0", ink: "gold", gather: 0.15 },
   { word: "with", cloth: "#0a7896", ink: "gold", gather: 0.2 },
   { word: "AI.", cloth: "#e3a514", ink: "plum", gather: 0.25 },
@@ -53,7 +227,7 @@ const CURTAINS = [
 const OPEN_AT = [0.05, 0.22, 0.39, 0.56] // scroll progress where each curtain starts opening
 const OPEN_LEN = 0.17
 
-const ROMAN = ["I", "II", "III"]
+const ROMAN = ["I", "II", "III", "IV", "V"]
 
 const NOTES = [
   { g: "♪", x: 5, y: 3, s: 2.6, h: 330, d: 0.45 },
@@ -533,9 +707,11 @@ const AiEra = () => {
   const curtainRefs = React.useRef([])
   const confettiCanvasRef = React.useRef(null)
   const confettiRef = React.useRef(null)
+  const timelineRef = React.useRef(null)
   const musicRef = React.useRef({ engine: null, state: "idle", muted: false, autoPaused: false })
   const [music, setMusic] = React.useState("idle") // idle | blocked | on | off
   const [partyOn, setPartyOn] = React.useState(false)
+  const [openRoles, setOpenRoles] = React.useState([]) // indexes of expanded experience cards
 
   const setMusicState = React.useCallback(s => {
     musicRef.current.state = s
@@ -639,9 +815,18 @@ const AiEra = () => {
         crowdFrontRef.current.style.transform = `translate3d(0, ${((1 - p) * 10).toFixed(2)}vh, 0)`
       }
 
-      const pastStage = clamp((vh - tr.bottom) / vh)
+      // Lights fade out as the stage scrolls away, so the sites are shown without them
+      const pastStage = clamp((vh - tr.bottom) / (vh * 0.6))
       onStage = tr.bottom > vh * 0.35
-      lightsLevel = tr.top > 0 ? 0.3 : lerp(0.35 + 0.65 * clamp(p / 0.2), 0.6, pastStage)
+      lightsLevel = tr.top > 0 ? 0.3 : lerp(0.35 + 0.65 * clamp(p / 0.2), 0, pastStage)
+
+      const tl = timelineRef.current
+      if (tl) {
+        const r = tl.getBoundingClientRect()
+        if (r.top < vh && r.bottom > 0) {
+          tl.style.setProperty("--fill", clamp((vh * 0.7 - r.top) / r.height).toFixed(4))
+        }
+      }
 
       if (p > 0.72 && armed && tr.bottom > vh * 0.5) {
         armed = false
@@ -785,6 +970,22 @@ const AiEra = () => {
     }
     party.addEventListener("click", onPartyClick)
 
+    // Stats count up from zero the first time their act scrolls in
+    const countUp = el => {
+      if (reduce) return
+      el.querySelectorAll("[data-ae-count]").forEach(n => {
+        const target = Number(n.dataset.aeCount)
+        const t0 = performance.now()
+        const step = now => {
+          const t = clamp((now - t0) / 1600)
+          n.textContent = Math.round(target * (1 - Math.pow(1 - t, 3))).toLocaleString("en-US")
+          if (t < 1) requestAnimationFrame(step)
+        }
+        n.textContent = "0"
+        requestAnimationFrame(step)
+      })
+    }
+
     const io = new IntersectionObserver(entries => {
       for (const e of entries) {
         if (e.target === root) {
@@ -801,15 +1002,16 @@ const AiEra = () => {
             m.autoPaused = true
           }
           kick()
-        } else if (e.isIntersecting) {
+        } else if (e.isIntersecting && !e.target.classList.contains("ae-in")) {
           e.target.classList.add("ae-in")
+          countUp(e.target)
         }
       }
     }, { threshold: [0, 0.2] })
     io.observe(root)
     io.observe(party)
     io.observe(lineZoneRef.current)
-    root.querySelectorAll(".ae-act").forEach(el => io.observe(el))
+    root.querySelectorAll(".ae-act, .ae-reveal").forEach(el => io.observe(el))
 
     const onVisibility = () => {
       if (document.hidden && m.engine && m.engine.playing) {
@@ -847,7 +1049,7 @@ const AiEra = () => {
     <section className="ae" ref={rootRef} aria-label="Built with AI">
       <div className="ae-line-zone" ref={lineZoneRef}>
         <p className="ae-before" data-ae-depth="0.12">
-          Everything above this line was created before AI existed
+          Everything above this line, I built before AI existed
         </p>
         <div className="ae-line" role="presentation" />
         <p className="ae-after" data-ae-depth="-0.12">
@@ -857,7 +1059,7 @@ const AiEra = () => {
             <span>.</span>
             <span>.</span>
           </span>
-          <span className="ae-sr"> was built with AI. (Only one prompt)</span>
+          <span className="ae-sr"> I built with AI.</span>
         </p>
       </div>
 
@@ -889,7 +1091,7 @@ const AiEra = () => {
                 </div>
                 <h2 className="ae-sign-title">
                   <span className="ae-now">Now showing</span>
-                  <span className="ae-count">3 live sites</span>
+                  <span className="ae-count">{SITES.length} live sites</span>
                 </h2>
               </div>
             </div>
@@ -995,7 +1197,6 @@ const AiEra = () => {
                 <p className="ae-act-label">Act {ROMAN[i]}</p>
                 <h3 className="ae-name">{s.name}</h3>
                 <p className="ae-summary">{s.summary}</p>
-                <p className="ae-detail">{s.detail}</p>
                 <ul className="ae-stack">
                   {s.stack.map(t => (
                     <li key={t}>{t}</li>
@@ -1008,11 +1209,224 @@ const AiEra = () => {
                   </svg>
                 </a>
               </div>
+              <div className="ae-proof ae-reveal">
+                {s.stats && (
+                  <div className="ae-stats-wrap">
+                    <ul className="ae-stats">
+                      {s.stats.filter(st => st.value != null).map(st => (
+                        <li key={st.label}>
+                          <span className="ae-stat-num">
+                            <span data-ae-count={st.value}>{st.value.toLocaleString("en-US")}</span>+
+                          </span>
+                          <span className="ae-stat-label">{st.label}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="ae-stats-note">{s.statsNote}</p>
+                  </div>
+                )}
+                {s.quotes && (
+                  <figure className="ae-quotes" style={{ "--qn": s.quotes.length }}>
+                    {s.quotes.map((q, qi) => (
+                      <blockquote
+                        key={q}
+                        className="ae-quote"
+                        style={{ "--qi": qi }}
+                      >
+                        <p>“{q}”</p>
+                      </blockquote>
+                    ))}
+                    <figcaption className="ae-quotes-by">{s.quotesBy}</figcaption>
+                  </figure>
+                )}
+                {s.offer && (
+                  <div className="ae-offer">
+                    <p className="ae-offer-sign">Now open</p>
+                    <ul className="ae-offer-items">
+                      {s.offer.items.map((it, qi) => (
+                        <li key={it} style={{ "--qi": qi }}>
+                          <svg viewBox="0 0 16 16" aria-hidden="true">
+                            <path d="M3.5 8.5l3 3 6-7" />
+                          </svg>
+                          {it}
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="ae-offer-end">
+                      <p className="ae-offer-note">{s.offer.note}</p>
+                      <a className="ae-offer-cta" href={s.offer.ctaUrl} target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M20.5 12a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.2-4.3A8.5 8.5 0 1 1 20.5 12z" />
+                          <path d="M9.3 8.4c.3-.4.8-.4 1 0l.7 1.4c.1.3 0 .6-.2.8l-.5.5a5 5 0 0 0 2.6 2.6l.5-.5c.2-.2.5-.3.8-.2l1.4.7c.4.2.4.7 0 1-.7.7-1.7 1-2.6.6a8 8 0 0 1-4.3-4.3c-.4-.9-.1-1.9.6-2.6z" />
+                        </svg>
+                        {s.offer.cta}
+                      </a>
+                    </div>
+                  </div>
+                )}
+              </div>
             </article>
           ))}
         </div>
+      </div>
 
-        <div className="ae-outro" aria-hidden="true" />
+      <div className="ae-credits">
+        <header className="ae-end-head ae-reveal">
+          <p className="ae-eyebrow">The credits</p>
+          <h2 className="ae-end-title">Experience</h2>
+        </header>
+
+        <ol className="ae-timeline" ref={timelineRef}>
+          {ROLES.map((r, i) => {
+            const open = openRoles.includes(i)
+            return (
+              <li
+                key={`${r.org}-${r.years}`}
+                className={`ae-role ae-reveal${i % 2 ? " ae-role-r" : ""}`}
+                style={{ "--hue": (i * 47 + 320) % 360 }}
+              >
+                <span className="ae-role-dot" aria-hidden="true" />
+                {/* the className never changes here: the scroll reveal adds .ae-in to the li by hand */}
+                {/* clicking anywhere on the card is a mouse shortcut; keyboard users use the More button inside */}
+                {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
+                <div
+                  className="ae-role-card"
+                  data-open={open ? "true" : "false"}
+                  onClick={() => setOpenRoles(o => (o.includes(i) ? o.filter(n => n !== i) : [...o, i]))}
+                >
+                  <p className="ae-role-years">{r.years}</p>
+                  <h3 className="ae-role-title">{r.title}</h3>
+                  <p className="ae-role-org">{r.org}</p>
+                  <p className="ae-role-line">{r.line}</p>
+                  <div className="ae-role-more" id={`ae-role-more-${i}`}>
+                    <div>
+                      {r.more && (
+                        <ul className="ae-role-points">
+                          {r.more.map(m => (
+                            <li key={m}>{m}</li>
+                          ))}
+                        </ul>
+                      )}
+                      {r.stack && (
+                        <ul className="ae-role-stack">
+                          {r.stack.map(t => (
+                            <li key={t}>{t}</li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    className="ae-role-toggle"
+                    aria-expanded={open}
+                    aria-controls={`ae-role-more-${i}`}
+                  >
+                    {open ? "Less" : "More"}
+                    <svg viewBox="0 0 16 16" aria-hidden="true">
+                      <path d="M4 6l4 4 4-4" />
+                    </svg>
+                  </button>
+                </div>
+              </li>
+            )
+          })}
+        </ol>
+
+        <div className="ae-edu-wrap ae-reveal">
+          <h3 className="ae-sub-title">Education</h3>
+          <ul className="ae-edu">
+            {EDUCATION.map(e => (
+              <li key={e.degree} className="ae-diploma">
+                <span className="ae-diploma-seal" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M2.5 9.5L12 5l9.5 4.5L12 14z" />
+                    <path d="M6.5 11.5v4c0 1.4 2.5 2.8 5.5 2.8s5.5-1.4 5.5-2.8v-4M21.5 9.5v5" />
+                  </svg>
+                </span>
+                <span className="ae-diploma-honor">{e.honor}</span>
+                <p className="ae-diploma-degree">{e.degree}</p>
+                <p className="ae-diploma-school">{e.school}</p>
+                <p className="ae-diploma-years">{e.years}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div className="ae-skills">
+        <header className="ae-end-head ae-reveal">
+          <p className="ae-eyebrow">The repertoire</p>
+          <h2 className="ae-end-title">Skills</h2>
+        </header>
+        <div className="ae-skill-groups">
+          {SKILLS.map((g, gi) => (
+            <section key={g.group} className="ae-skill-group ae-reveal" style={{ "--hue": g.hue, "--qi": gi }}>
+              <h3 className="ae-skill-name">{g.group}</h3>
+              <ul>
+                {g.items.map((t, ti) => (
+                  <li key={t} style={{ "--ti": ti }}>
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </div>
+
+      <div className="ae-contact">
+        <div className="ae-cta ae-reveal">
+          <div className="ae-cta-photo">
+            <img src={CONTACT.photo} alt="David Schwartz" width="440" height="440" loading="lazy" />
+          </div>
+          <div className="ae-cta-body">
+            <p className="ae-eyebrow">Stage door</p>
+            <h2 className="ae-end-title">{"Let's build something."}</h2>
+            <p className="ae-cta-text">
+              I’m open to founding, co-founding and collaborating on ambitious projects. If you’re
+              working on something interesting, I’d love to hear about it.
+            </p>
+            <ul className="ae-cta-links">
+              <li>
+                <a className="ae-cta-main" href={`mailto:${CONTACT.email}`}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <path d="M3.5 6.5l8.5 6.5 8.5-6.5" />
+                  </svg>
+                  {CONTACT.email}
+                </a>
+              </li>
+              <li>
+                <a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20.5 12a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.2-4.3A8.5 8.5 0 1 1 20.5 12z" />
+                    <path d="M9.3 8.4c.3-.4.8-.4 1 0l.7 1.4c.1.3 0 .6-.2.8l-.5.5a5 5 0 0 0 2.6 2.6l.5-.5c.2-.2.5-.3.8-.2l1.4.7c.4.2.4.7 0 1-.7.7-1.7 1-2.6.6a8 8 0 0 1-4.3-4.3c-.4-.9-.1-1.9.6-2.6z" />
+                  </svg>
+                  WhatsApp
+                </a>
+              </li>
+              <li>
+                <a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="3" />
+                    <path d="M8 10.5V17M8 7.2v.1M12 17v-6.5M12 13.2c0-1.6 1-2.7 2.4-2.7s2.1 1 2.1 2.7V17" />
+                  </svg>
+                  LinkedIn
+                </a>
+              </li>
+              <li>
+                <a href={CONTACT.github} target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.4a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.5 2.6 5.4 2.9 5.4 2.9a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.3c0 4.6 2.8 5.6 5.5 6a3 3 0 0 0-.8 2.2V21" />
+                  </svg>
+                  GitHub
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <p className="ae-copyright">© {new Date().getFullYear()} David Schwartz</p>
       </div>
 
       <canvas className="ae-confetti" ref={confettiCanvasRef} aria-hidden="true" />
