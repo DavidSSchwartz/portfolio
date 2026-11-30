@@ -1,8 +1,9 @@
 module.exports = {
   siteMetadata: {
-    title: `David Schwartz | Web Developer`,
-    description: `Full stack expert / CSS Enthusiast`,
+    title: `David Schwartz | Full Stack Web Developer`,
+    description: `Full stack web developer building websites and web apps, from first idea to launch.`,
     author: `David`,
+    siteUrl: `https://imdavidschwartz.com`,
   },
   // flags: { PRESERVE_WEBPACK_CACHE: true },
   plugins: [
@@ -22,13 +23,13 @@ module.exports = {
     {
       resolve: `gatsby-plugin-manifest`,
       options: {
-        name: `gatsby-starter-default`,
-        short_name: `starter`,
+        name: `David Schwartz`,
+        short_name: `D. Schwartz`,
         start_url: `/`,
-        background_color: `#663399`,
-        theme_color: `#663399`,
+        background_color: `#0b0614`,
+        theme_color: `#0b0614`,
         display: `minimal-ui`,
-        icon: `src/images/logo_size.jpg`, // This path is relative to the root of the site.
+        icon: `src/images/icon.png`, // This path is relative to the root of the site.
       },
     },
     // `gatsby-plugin-gatsby-cloud`,

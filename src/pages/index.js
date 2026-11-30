@@ -12,7 +12,7 @@ const IndexPage = () => {
 
   return (
     <Layout tictactoeRef={tictactoeRef} afterMain={<AiEra />}>
-      <Seo title="Home" />
+      <Seo />
       <Tictactoe ref={tictactoeRef} />
       {/* <UnderConstruction /> */}
 
