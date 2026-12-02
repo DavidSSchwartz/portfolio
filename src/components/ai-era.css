@@ -8,6 +8,12 @@
   --ae-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --ae-display: "Noto Sans TC", "Arial Black", "Helvetica Neue", Arial, sans-serif;
   --ae-script: "Yellowtail", "Brush Script MT", cursive;
+  /* velvet nap: long vertical fibres over a fine grain */
+  --ae-nap:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55 .006' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")
+      0 0 / 360px 360px,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")
+      0 0 / 200px 200px;
   position: relative;
   background: #fff;
   color: #222;
@@ -325,7 +331,9 @@
   }
 }
 
-/* curtains */
+/* curtains: velvet with irregular folds. The folds and the stage lighting are
+   drawn again over the word (.ae-drape), so the letters sit in the cloth and
+   bend with it, and a fine nap texture goes over everything. */
 
 .ae .ae-curtain {
   position: absolute;
@@ -342,43 +350,67 @@
   transform: scaleX(var(--s, 1));
   will-change: transform;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 14%, rgba(0, 0, 0, 0) 70%, rgba(0, 0, 0, 0.5) 100%),
-    repeating-linear-gradient(
-      90deg,
-      rgba(0, 0, 0, 0.55) 0px,
-      rgba(0, 0, 0, 0.16) 10px,
-      rgba(255, 255, 255, 0.16) 26px,
-      rgba(255, 255, 255, 0.04) 36px,
-      rgba(0, 0, 0, 0.3) 50px,
-      rgba(0, 0, 0, 0.55) 64px
-    ),
-    var(--cloth);
+    var(--folds) var(--fpos) / 1500px 100% repeat-x,
+    var(--cloth) var(--cpos) / 200% 100%;
 }
 
 .ae .ae-half-l {
+  --folds: var(--ae-folds-l);
+  --fpos: var(--fx, 0px) 0;
+  --cpos: 0 0;
+  --seam: 100%;
+  --seam-dir: 270deg;
   transform-origin: 0 50%;
-  box-shadow: inset -26px 0 36px -18px rgba(0, 0, 0, 0.75);
 }
 
 .ae .ae-half-r {
+  --folds: var(--ae-folds-r);
+  --fpos: right var(--fx, 0px) top 0;
+  --cpos: 100% 0;
+  --seam: 0%;
+  --seam-dir: 90deg;
   transform-origin: 100% 50%;
-  box-shadow: inset 26px 0 36px -18px rgba(0, 0, 0, 0.75);
 }
 
+.ae .ae-drape {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0.48;
+  background:
+    radial-gradient(ellipse 120% 55% at var(--seam) 40%, rgba(255, 238, 215, 0.22), rgba(255, 238, 215, 0) 70%),
+    linear-gradient(var(--seam-dir), rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0) 54px),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0) 24%, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.75) 100%),
+    var(--folds) var(--fpos) / 1500px 100% repeat-x;
+}
+
+/* the nap: long vertical fibres plus a fine grain, blended into the colour */
+.ae .ae-half::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: var(--ae-nap);
+  mix-blend-mode: overlay;
+  opacity: 0.55;
+}
+
+/* weighted hem with a gold cord */
 .ae .ae-half::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: 20px;
-  border-top: 4px solid #ffe28a;
-  background: repeating-linear-gradient(90deg, #f6d36b 0 3px, #9c6c0c 3px 6px);
-  box-shadow: 0 -6px 12px rgba(0, 0, 0, 0.4);
+  z-index: 4;
+  height: 26px;
+  background: linear-gradient(180deg, #f3d27a 0 2px, #8a5f14 2px 3px, rgba(0, 0, 0, 0.3) 3px, rgba(0, 0, 0, 0.6));
+  box-shadow: 0 -5px 12px rgba(0, 0, 0, 0.35);
 }
 
 .ae .ae-word {
   position: absolute;
+  z-index: 1;
   top: 47%;
   font-family: var(--ae-display);
   font-weight: 700;
@@ -404,13 +436,20 @@
   transform: translate(-50%, -50%) scaleX(var(--inv, 1));
 }
 
-.ae .ae-ink-gold .ae-word {
-  background-image: linear-gradient(180deg, #fff7cf 0%, #ffd34d 45%, #c98a12 100%);
+/* a serif "I", so the first curtain doesn't read as a plain bar */
+.ae .ae-word-serif {
+  font-family: georgia, "Times New Roman", "Noto Serif", serif;
+  font-weight: 700;
 }
 
-.ae .ae-ink-plum .ae-word {
-  background-image: linear-gradient(180deg, #7a2bd6 0%, #43107f 60%, #2a0750 100%);
-  filter: drop-shadow(0 5px 0 rgba(255, 255, 255, 0.35));
+.ae .ae-ink-gold .ae-word {
+  background-image: linear-gradient(180deg, #fff8d8 0%, #ffdf7e 36%, #e6ad3c 66%, #b47816 100%);
+  filter: drop-shadow(0 -1px 0 rgba(255, 246, 214, 0.4)) drop-shadow(0 6px 8px rgba(0, 0, 0, 0.55));
+}
+
+.ae .ae-ink-pearl .ae-word {
+  background-image: linear-gradient(180deg, #ffffff 0%, #f4efff 45%, #cfc0f7 100%);
+  filter: drop-shadow(0 0 2px rgba(30, 8, 60, 0.7)) drop-shadow(0 0 22px rgba(255, 255, 255, 0.4)) drop-shadow(0 6px 10px rgba(20, 6, 40, 0.65));
 }
 
 /* disco ball */
@@ -487,30 +526,46 @@
   height: 11vh;
   z-index: 13;
   background:
-    linear-gradient(180deg, rgba(0, 0, 0, 0.35), rgba(255, 255, 255, 0.08) 60%, rgba(0, 0, 0, 0.25)),
-    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.35) 0 6px, rgba(255, 255, 255, 0.08) 16px, rgba(0, 0, 0, 0.35) 32px),
-    #7a0c1f;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+    linear-gradient(180deg, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.06) 45%, rgba(255, 236, 214, 0.08) 72%, rgba(0, 0, 0, 0.45)),
+    var(--ae-folds-l) 0 0 / 750px 100% repeat-x,
+    #2e104f;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.6);
 }
 
+/* gold cord along the bottom edge */
 .ae .ae-valance::before {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 0;
-  height: 6px;
-  background: linear-gradient(180deg, #ffe28a, #b8860b);
+  bottom: -1px;
+  z-index: 1;
+  height: 4px;
+  background: linear-gradient(180deg, #fff0b8, #d9a33a 55%, #7a5210);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
 }
 
+/* swags of the same velvet, each with a lit fold and gold piping */
 .ae .ae-valance::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
-  top: 100%;
-  height: 34px;
-  background: radial-gradient(circle at 50% 0, #7a0c1f 0 25px, #e8b931 26px 30px, transparent 31px) 0 0 / 64px 34px repeat-x;
+  top: calc(100% - 2px);
+  height: 38px;
+  background: radial-gradient(
+      ellipse 50% 100% at 50% 0,
+      #2a0d48 0%,
+      #3d1868 40%,
+      #2a0d48 60%,
+      #16062a 78%,
+      #a2741c 79.5%,
+      #f3d27a 82%,
+      #8a5f14 84.5%,
+      transparent 85.5%
+    )
+    0 0 / 104px 38px repeat-x;
+  filter: drop-shadow(0 8px 8px rgba(0, 0, 0, 0.45));
 }
 
 /* crowd */
@@ -1517,15 +1572,17 @@
   display: inline-block;
 }
 
+/* five groups: three across the top, then Cloud and a wide AI box below */
 .ae .ae-skill-groups {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: 18px;
   max-width: 1040px;
   margin: 0 auto;
 }
 
 .ae .ae-skill-group {
+  grid-column: span 2;
   padding: 22px 20px 24px;
   border-radius: 18px;
   border: 1px solid hsl(var(--hue) 95% 65% / 0.3);
@@ -1533,6 +1590,11 @@
     radial-gradient(ellipse 90% 50% at 50% 0%, hsl(var(--hue) 95% 60% / 0.14), transparent 70%),
     rgba(255, 255, 255, 0.03);
   transition: opacity 0.8s ease calc(var(--qi, 0) * 0.12s), transform 0.9s ease calc(var(--qi, 0) * 0.12s);
+}
+
+/* AI has the most (and longest) items, so it gets the wide box */
+.ae .ae-skill-group:last-child {
+  grid-column: span 4;
 }
 
 .ae.ae-js .ae-skill-group:not(.ae-in) {
@@ -1961,6 +2023,14 @@
 
   .ae .ae-skill-groups {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ae .ae-skill-group {
+    grid-column: auto;
+  }
+
+  .ae .ae-skill-group:last-child {
+    grid-column: 1 / -1;
   }
 
   .ae .ae-cta {

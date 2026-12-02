@@ -106,7 +106,7 @@ const ROLES = [
       "Optimized AI language models for transcription and translation of complex texts, improving output accuracy.",
       "Delivered React UI improvements based on user needs, improving navigation, search and reading.",
     ],
-    stack: ["React", "Node.js", "MongoDB", "Elasticsearch"],
+    stack: ["React", "Node.js", "MongoDB", "Elasticsearch", "GraphDB", "OpenAI API", "Claude API", "Lovable", "PM2"],
   },
   {
     years: "2024-2025",
@@ -117,7 +117,7 @@ const ROLES = [
       "Built an analytics platform: an enhanced Elasticsearch implementation, admin interfaces and automated tooling that replaced manual processes and cut analyst investigation time.",
       "Built and maintained enterprise-grade facial recognition software.",
     ],
-    stack: ["JavaScript", "Node.js", "AWS", "Elasticsearch"],
+    stack: ["JavaScript", "Node.js", "AWS", "Oracle Cloud", "Elasticsearch", "Vector DBs", "FFmpeg", "PM2"],
   },
   {
     years: "2024",
@@ -187,26 +187,41 @@ const EDUCATION = [
   { degree: "BA in Psychology", honor: "Cum Laude", school: "Lander College for Men", years: "2009-2012" },
 ]
 
+// The first three groups share the top row, the last two the row below.
 const SKILLS = [
   {
     group: "Frontend",
     hue: 330,
-    items: ["JavaScript", "TypeScript", "React", "Redux", "Next.js", "Gatsby", "HTML", "CSS", "Sass", "Tailwind CSS"],
+    items: ["JavaScript", "TypeScript", "React", "Redux", "Next.js", "Gatsby", "HTML", "Storybook"],
+  },
+  {
+    group: "CSS and UI",
+    hue: 40,
+    items: ["CSS", "Sass", "Tailwind CSS", "CSS-in-JS", "styled-components", "Material UI", "Headless UI"],
   },
   {
     group: "Backend and data",
-    hue: 45,
-    items: ["Node.js", "Express", "MongoDB", "SQL", "Supabase", "Elasticsearch"],
+    hue: 160,
+    items: ["Node.js", "Express", "MongoDB", "SQL", "Supabase", "Elasticsearch", "Vector DBs", "GraphDB", "FFmpeg"],
   },
   {
-    group: "Cloud",
-    hue: 160,
-    items: ["AWS", "Vercel", "Netlify", "Git"],
+    group: "Cloud and tools",
+    hue: 195,
+    items: ["AWS", "Oracle Cloud", "Vercel", "Netlify", "PM2", "Webpack", "Git"],
   },
   {
     group: "AI",
     hue: 265,
-    items: ["Claude Code", "Semantic search", "LLM evaluation"],
+    items: [
+      "Claude Code",
+      "Cursor",
+      "Lovable",
+      "Claude API",
+      "OpenAI API",
+      "Semantic search",
+      "LLM evaluation",
+      "Facial recognition",
+    ],
   },
 ]
 
@@ -218,11 +233,20 @@ const CONTACT = {
   github: "https://github.com/DavidSSchwartz",
 }
 
+// Velvet in the jewel tones of the glow below; the last curtain is iridescent.
+// fx shifts the fold pattern so no two curtains hang the same way.
 const CURTAINS = [
-  { word: "I", cloth: "#b0122d", ink: "gold", gather: 0.1 },
-  { word: "built", cloth: "#5d1fb0", ink: "gold", gather: 0.15 },
-  { word: "with", cloth: "#0a7896", ink: "gold", gather: 0.2 },
-  { word: "AI.", cloth: "#e3a514", ink: "plum", gather: 0.25 },
+  { word: "I", cloth: "#c2185b", ink: "gold", serif: true, gather: 0.1, fx: -40 },
+  { word: "built", cloth: "#6a2bd0", ink: "gold", gather: 0.15, fx: -330 },
+  { word: "with", cloth: "#0a87a8", ink: "gold", gather: 0.2, fx: -610 },
+  {
+    word: "AI.",
+    cloth:
+      "linear-gradient(rgba(16, 6, 30, 0.3), rgba(16, 6, 30, 0.3)), linear-gradient(100deg, #ff3d7f, #ffb800 24%, #3ddc97 48%, #00c2ff 72%, #a259ff)",
+    ink: "pearl",
+    gather: 0.25,
+    fx: -900,
+  },
 ]
 const OPEN_AT = [0.05, 0.22, 0.39, 0.56] // scroll progress where each curtain starts opening
 const OPEN_LEN = 0.17
@@ -261,6 +285,43 @@ function seeded(seed) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296
   }
 }
+
+// Irregular folds across one curtain half, as a repeating gradient FOLD_W px wide:
+// each fold goes from a dark crease up to a lit crest and back. Seeded, so the
+// server and the browser draw the same folds.
+const FOLD_W = 1500
+function folds(seed) {
+  const rand = seeded(seed)
+  const widths = []
+  let sum = 0
+  while (sum < FOLD_W) {
+    const w = 46 + rand() * 70
+    widths.push(w)
+    sum += w
+  }
+  const k = FOLD_W / sum // stretch so the pattern tiles without a seam
+  const hex = a => Math.round(clamp(a) * 255).toString(16).padStart(2, "0")
+  const stops = []
+  let x = 0
+  let first = 0
+  widths.forEach((raw, i) => {
+    const w = raw * k
+    const crease = 0.42 + rand() * 0.2
+    const crest = 0.08 + rand() * 0.18
+    if (i === 0) first = crease
+    const at = f => `${Math.round(x + w * f)}px`
+    stops.push(
+      `#000000${hex(crease)} ${at(0)}`,
+      `#000000${hex(crease * 0.3)} ${at(0.17)}`,
+      `#fff2e0${hex(crest)} ${at(0.38 + rand() * 0.16)}`,
+      `#000000${hex(crease * 0.22)} ${at(0.8)}`
+    )
+    x += w
+  })
+  stops.push(`#000000${hex(first)} ${FOLD_W}px`)
+  return `linear-gradient(90deg,${stops.join(",")})`
+}
+const FOLDS = { "--ae-folds-l": folds(11), "--ae-folds-r": folds(29) }
 
 /* ------------------------------------------------------------------ */
 /*  Party music: a small house groove synthesized with Web Audio       */
@@ -1071,7 +1132,7 @@ const AiEra = () => {
         <div className="ae-dusk" aria-hidden="true" />
 
         <div className="ae-track" ref={trackRef}>
-          <div className="ae-stage" ref={stageRef}>
+          <div className="ae-stage" ref={stageRef} style={FOLDS}>
             <div className="ae-backwall" ref={backwallRef} aria-hidden="true" />
 
             <div className="ae-marquee" ref={marqueeRef}>
@@ -1100,16 +1161,16 @@ const AiEra = () => {
               <div
                 key={c.word}
                 className={`ae-curtain ae-ink-${c.ink}`}
-                style={{ zIndex: 10 - i, "--cloth": c.cloth }}
+                style={{ zIndex: 10 - i, "--cloth": c.cloth, "--fx": `${c.fx}px` }}
                 ref={el => (curtainRefs.current[i] = el)}
                 aria-hidden="true"
               >
-                <div className="ae-half ae-half-l">
-                  <span className="ae-word">{c.word}</span>
-                </div>
-                <div className="ae-half ae-half-r">
-                  <span className="ae-word">{c.word}</span>
-                </div>
+                {["l", "r"].map(side => (
+                  <div key={side} className={`ae-half ae-half-${side}`}>
+                    <span className={`ae-word${c.serif ? " ae-word-serif" : ""}`}>{c.word}</span>
+                    <i className="ae-drape" />
+                  </div>
+                ))}
               </div>
             ))}
 
@@ -1384,8 +1445,9 @@ const AiEra = () => {
             <p className="ae-eyebrow">Stage door</p>
             <h2 className="ae-end-title">{"Let's build something."}</h2>
             <p className="ae-cta-text">
-              I’m open to founding, co-founding and collaborating on ambitious projects. If you’re
-              working on something interesting, I’d love to hear about it.
+              I’m ready to co-found a company, lead a team, or join one as a senior engineer. I do my
+              best work collaborating on ambitious projects that make a real difference. And if your
+              project is stuck short of launch, I’ll take it the last mile.
             </p>
             <ul className="ae-cta-links">
               <li>
