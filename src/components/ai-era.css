@@ -1120,6 +1120,57 @@
   margin: 0;
 }
 
+/* Act VI: the visitor's own site, a before/after that wipes on a loop */
+
+.ae .ae-wipe {
+  position: relative;
+}
+
+.ae .ae-wipe img {
+  position: absolute;
+  inset: 0;
+}
+
+.ae .ae-frame:hover .ae-wipe img {
+  object-position: 50% 0%;
+}
+
+.ae .ae-wipe .ae-wipe-after {
+  clip-path: inset(0 100% 0 0);
+  animation: ae-wipe 7s ease-in-out infinite;
+}
+
+.ae .ae-wipe-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  margin-left: -1.5px;
+  background: var(--accent);
+  box-shadow: 0 0 14px var(--accent), 0 0 30px var(--accent);
+  animation: ae-wipe-line 7s ease-in-out infinite;
+}
+
+@keyframes ae-wipe {
+  0%, 12% { clip-path: inset(0 100% 0 0); }
+  45%, 78% { clip-path: inset(0 0 0 0); }
+  100% { clip-path: inset(0 100% 0 0); }
+}
+
+@keyframes ae-wipe-line {
+  0%, 12% { left: 0%; opacity: 0; }
+  14%, 43% { opacity: 1; }
+  45%, 78% { left: 100%; opacity: 0; }
+  80%, 98% { opacity: 1; }
+  100% { left: 0%; opacity: 0; }
+}
+
+.ae .ae-casting {
+  display: inline-block;
+  margin: 4px 0 18px;
+}
+
 .ae .ae-visit {
   position: relative;
   display: inline-flex;
@@ -2130,5 +2181,14 @@
 
   .ae .ae-view img {
     transition: none;
+  }
+
+  .ae .ae-wipe .ae-wipe-after {
+    animation: none;
+    clip-path: none;
+  }
+
+  .ae .ae-wipe-line {
+    display: none;
   }
 }

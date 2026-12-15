@@ -1,4 +1,5 @@
 import * as React from "react"
+import { Link } from "gatsby"
 import "./ai-era.css"
 
 /* ------------------------------------------------------------------ */
@@ -251,7 +252,7 @@ const CURTAINS = [
 const OPEN_AT = [0.05, 0.22, 0.39, 0.56] // scroll progress where each curtain starts opening
 const OPEN_LEN = 0.17
 
-const ROMAN = ["I", "II", "III", "IV", "V"]
+const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"]
 
 const NOTES = [
   { g: "♪", x: 5, y: 3, s: 2.6, h: 330, d: 0.45 },
@@ -1328,6 +1329,54 @@ const AiEra = () => {
               </div>
             </article>
           ))}
+
+          {/* The last act is the visitor's own site: the website offer, linking to /websites */}
+          <article
+            className={`ae-act ae-act-yours${SITES.length % 2 ? " ae-act-flip" : ""}`}
+            style={{ "--accent": "#ffd36e" }}
+          >
+            <span className="ae-numeral" data-ae-depth="0.3" aria-hidden="true">
+              {ROMAN[SITES.length]}
+            </span>
+            <div className="ae-shot" data-ae-depth="-0.05">
+              <div className="ae-shot-in">
+                <Link
+                  className="ae-frame"
+                  to="/websites"
+                  tabIndex={-1}
+                  aria-hidden="true"
+                  onPointerMove={tilt}
+                  onPointerLeave={untilt}
+                >
+                  <span className="ae-bar">
+                    <i />
+                    <i />
+                    <i />
+                    <span className="ae-addr">your-site.com</span>
+                  </span>
+                  <span className="ae-view ae-wipe">
+                    <img src="/websites/soulful-before.jpg" alt="" loading="lazy" width="1440" height="900" />
+                    <img className="ae-wipe-after" src="/websites/soulful-after.jpg" alt="" loading="lazy" width="1440" height="900" />
+                    <span className="ae-wipe-line" />
+                  </span>
+                </Link>
+              </div>
+            </div>
+            <div className="ae-copy" data-ae-depth="0.06">
+              <p className="ae-act-label">Act {ROMAN[SITES.length]}</p>
+              <h3 className="ae-name">Your website</h3>
+              <p className="ae-offer-sign ae-casting">Now casting</p>
+              <p className="ae-summary">
+                New sites and makeovers, designed and built. Here’s one I did for Soulful Passage.
+              </p>
+              <Link className="ae-visit" to="/websites">
+                See the makeover
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M3 8h10M9 4l4 4-4 4" />
+                </svg>
+              </Link>
+            </div>
+          </article>
         </div>
       </div>
 
